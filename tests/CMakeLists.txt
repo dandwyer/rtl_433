@@ -75,6 +75,26 @@ add_test(flex_decoder_w_getter_and_format_specifier bash -c
     ../src/rtl_433 \
         -X 'n=name,m=FSK_PCM,s=10,l=10,r=10240,get=@2:{32}:code:%x' \
         -r empty_file.cu8")
+add_test(badger_decoder bash -c
+    "touch empty_file.cu8 && \
+    ../src/rtl_433 \
+        -R 223 \
+        -r empty_file.cu8")
+add_test(badger_decoder_verbose bash -c
+    "touch empty_file.cu8 && \
+    ../src/rtl_433 \
+        -R 223:v \
+        -r empty_file.cu8")
+add_test(badger_decoder_id bash -c
+    "touch empty_file.cu8 && \
+    ../src/rtl_433 \
+        -R 223:1601937 \
+        -r empty_file.cu8")
+add_test(badger_decoder_verbose_id bash -c
+    "touch empty_file.cu8 && \
+    ../src/rtl_433 \
+        -R 223:vv,1601937 \
+        -r empty_file.cu8")
 
 # A value missing from a full map (16 entries) is reported as a number.
 add_test(flex_decoder_w_full_getter_map
